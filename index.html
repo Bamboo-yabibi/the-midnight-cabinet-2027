@@ -57,7 +57,7 @@
         <p>There's a little something waiting for you.</p>
       </div>
       <div class="guide">
-        <p>Touch each curiosity. Every one kept a wish for you.</p>
+        <p>Choose up to three curiosities. Touch one again to put it back.</p>
       </div>
     </header>
 
@@ -182,11 +182,13 @@
     <div class="actions">
       <button id="open" class="brass" type="button">Open the cabinet</button>
       <div class="progress">
-        <p id="count" aria-live="polite">0 of 6 wishes found</p>
-        <button id="finish" class="brass" type="button" hidden>Light the midnight lantern</button>
+        <p id="count" aria-live="polite">0 of 3 wishes chosen</p>
+        <button id="finish" class="brass" type="button" disabled>Light the midnight lantern</button>
       </div>
     </div>
   </main>
+
+  <p class="notice" id="notice" role="status"></p>
 
   <dialog id="card" aria-labelledby="card-wish">
     <div class="paper">
@@ -209,7 +211,8 @@
       </svg>
       <h2 id="hny" tabindex="-1">Happy New Year <span>2027</span></h2>
       <p class="blessing">May this year bring you unexpected wonders, gentle beginnings, and beautiful little discoveries.</p>
-      <p class="sign">With love, ⟡𝒀𝒂𝒃𝒊𝒃𝒊↝</p>
+      <ul class="chosen-wishes" id="chosen-wishes" aria-label="Your chosen wishes"></ul>
+      <p class="sign">With love, Yabibi.</p>
       <p class="countdown" id="countdown"></p>
       <div class="row">
         <button type="button" class="brass" id="back">Visit the cabinet again</button>

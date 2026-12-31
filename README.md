@@ -1,7 +1,7 @@
 # The Midnight Cabinet
 *A Little New Year Gift for 2027*
 
-A one-page interactive greeting: a closed curiosity cabinet, six curiosities that each hold a wish, and a midnight finale.
+A one-page interactive greeting: a closed curiosity cabinet, six curiosities that each hold a wish (visitors choose one to three), and a midnight finale showing the chosen wishes.
 
 ## Files
 | File | What it does |

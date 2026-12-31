@@ -10,12 +10,13 @@
     ammonite: { no: "V",   name: "A spiral that keeps beginning",      wish: "May you have the courage to begin again.",                 notes: [494, 622, 831] },
     star:     { no: "VI",  name: "A very small universe",              wish: "May your little universe become a beautiful place to live.", notes: [659, 831, 988] }
   };
-  const TOTAL = Object.keys(CURIOS).length;
+  const MAX = 3;
 
   const $ = (id) => document.getElementById(id);
   const body = document.body;
   const room = $("room"), interior = $("interior"), card = $("card"), finale = $("finale");
-  const found = new Set();
+  const selectedObjects = [];
+  let sealed = false; /* true once the lantern is lit */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- sound: synthesised, only ever after a click ---------- */
@@ -48,6 +49,8 @@
 
   /* ---------- scenes (the browser Back button works too) ---------- */
   function show(scene) {
+    if (scene === "final" && !selectedObjects.length) scene = "open";
+    hideNotice();
     const isFinal = scene === "final";
     body.dataset.scene = scene === "closed" ? "closed" : "open";
     interior.inert = scene === "closed";
@@ -55,6 +58,7 @@
     room.inert = isFinal;
     if (card.open) card.close();
     if (isFinal) {
+      renderWishes();
       finale.scrollTop = 0;
       updateCountdown();
       $("hny").focus({ preventScroll: true });
@@ -75,48 +79,94 @@
     setTimeout(() => interior.querySelector(".curio").focus({ preventScroll: true }), 1900);
   });
 
-  /* ---------- wishes ---------- */
-  let lastCurio = null;
-  interior.querySelectorAll(".curio").forEach((button) => {
+  /* ---------- wishes: choose between one and three ---------- */
+  let lastCurio = null, noticeTimer = 0;
+  const curios = interior.querySelectorAll(".curio");
+  curios.forEach((button) => button.setAttribute("aria-pressed", "false"));
+
+  function notify(message) {
+    clearTimeout(noticeTimer);
+    $("notice").textContent = message;
+    $("notice").classList.add("visible");
+    noticeTimer = setTimeout(hideNotice, 3200);
+  }
+  function hideNotice() {
+    clearTimeout(noticeTimer);
+    $("notice").classList.remove("visible");
+    $("notice").textContent = "";
+  }
+  function setChosen(button, chosen) {
+    button.classList.toggle("chosen", chosen);
+    button.setAttribute("aria-pressed", String(chosen));
+  }
+  function updateProgress() {
+    $("count").textContent = `${selectedObjects.length} of ${MAX} wishes chosen`;
+    $("finish").disabled = !(selectedObjects.length >= 1);
+  }
+  function openCard(button) {
+    const id = button.dataset.id, item = CURIOS[id];
+    $("card-no").textContent = "Specimen No. " + item.no;
+    $("card-name").textContent = item.name;
+    $("card-wish").textContent = item.wish;
+    /* reuse the drawing; strip ids so none are duplicated */
+    const art = button.querySelector("svg").cloneNode(true);
+    if (id !== "moth") art.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    else { const wing = art.querySelector("#moth-wing"); wing.id = "card-wing"; art.querySelector("use").setAttribute("href", "#card-wing"); }
+    $("card-art").replaceChildren(art);
+    card.showModal();
+    chime(item.notes);
+  }
+  curios.forEach((button) => {
     button.addEventListener("click", () => {
-      const id = button.dataset.id, item = CURIOS[id];
+      const id = button.dataset.id, at = selectedObjects.indexOf(id);
       lastCurio = button;
-      $("card-no").textContent = "Specimen No. " + item.no;
-      $("card-name").textContent = item.name;
-      $("card-wish").textContent = item.wish;
-      /* reuse the drawing; strip ids so none are duplicated */
-      const art = button.querySelector("svg").cloneNode(true);
-      if (id !== "moth") art.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-      else { const wing = art.querySelector("#moth-wing"); wing.id = "card-wing"; art.querySelector("use").setAttribute("href", "#card-wing"); }
-      $("card-art").replaceChildren(art);
-      card.showModal();
-      chime(item.notes);
-      found.add(id);
-      button.classList.add("found");
+      hideNotice();
+      if (sealed) {
+        if (at > -1) openCard(button);
+        else notify("Your lantern is already lit. Your wishes are kept.");
+        return;
+      }
+      if (at > -1) {
+        selectedObjects.splice(at, 1);
+        setChosen(button, false);
+        chime([330]);
+      } else if (selectedObjects.length >= MAX) {
+        notify("Your little cabinet can hold only three wishes.");
+        return;
+      } else {
+        selectedObjects.push(id);
+        setChosen(button, true);
+        openCard(button);
+      }
       updateProgress();
     });
   });
-  function updateProgress() {
-    const done = found.size === TOTAL;
-    $("count").textContent = done ? "All six wishes are yours." : `${found.size} of ${TOTAL} wishes found`;
-    $("finish").hidden = !done;
+
+  function renderWishes() {
+    $("chosen-wishes").replaceChildren(...selectedObjects.map((id) => {
+      const li = document.createElement("li");
+      li.textContent = CURIOS[id].wish;
+      return li;
+    }));
   }
   $("card-close").addEventListener("click", () => card.close());
   card.addEventListener("click", (e) => { if (e.target === card) card.close(); });
   card.addEventListener("close", () => {
     if (body.dataset.scene !== "open" || !finale.hidden) return;
-    const target = found.size === TOTAL ? $("finish") : lastCurio;
-    if (target) target.focus({ preventScroll: true });
+    if (lastCurio) lastCurio.focus({ preventScroll: true });
   });
 
   $("finish").addEventListener("click", () => {
+    if (!(selectedObjects.length >= 1)) return;
+    sealed = true;
     chime([392, 523, 659, 784, 1047, 1319], 0.18);
     go("final");
   });
   $("back").addEventListener("click", () => go("open"));
   $("restart").addEventListener("click", () => {
-    found.clear();
-    interior.querySelectorAll(".curio").forEach((b) => b.classList.remove("found"));
+    selectedObjects.length = 0;
+    sealed = false;
+    curios.forEach((b) => setChosen(b, false));
     updateProgress();
     go("closed");
     $("open").focus({ preventScroll: true });
