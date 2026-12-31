@@ -188,6 +188,57 @@
     $("open").focus({ preventScroll: true });
   });
 
+  /* ---------- Thai for the fixed text in index.html ---------- */
+  const THAI = [
+    [".subtitle", "ของขวัญปีใหม่ชิ้นเล็ก ๆ"],
+    [".intro p:nth-of-type(1)", "ณ ที่แห่งหนึ่ง ระหว่างวันวานและวันพรุ่งนี้..."],
+    [".intro p:nth-of-type(2)", "มีบางสิ่งเล็ก ๆ กำลังรอคุณอยู่"],
+    [".guide p", "เลือกของน่าพิศวงได้สูงสุดสามชิ้น แตะอีกครั้งเพื่อวางคืน"],
+    ['[data-id="flowers"] .label', "ดอกไม้แห้ง"],
+    ['[data-id="moth"] .label', "ผีเสื้อราตรี"],
+    ['[data-id="bottle"] .label', "สารในขวดแก้ว"],
+    ['[data-id="mushroom"] .label', "เห็ดกลางมอส"],
+    ['[data-id="ammonite"] .label', "ก้นหอยโบราณ"],
+    ['[data-id="star"] .label', "จักรวาลน้อย"],
+    ["#sound-label", "เปิดเสียง"],
+    ["#open", "เปิดตู้"],
+    ["#count", `เลือกคำอวยพรแล้ว 0 จาก ${MAX} ข้อ`],
+    ["#finish", "จุดโคมเที่ยงคืน"],
+    ["#card-close", "เก็บคำอวยพรนี้ไว้"],
+    ["#hny", "สวัสดีปีใหม่"],
+    [".blessing", "ขอให้ปีนี้นำพาความมหัศจรรย์ที่ไม่คาดฝัน การเริ่มต้นอันอ่อนโยน และการค้นพบเล็ก ๆ ที่งดงามมาให้คุณ"],
+    [".sign", "ด้วยความรัก จาก Yabibi"],
+    ["#back", "กลับไปชมตู้อีกครั้ง"],
+    ["#restart", "ปิดบานประตู แล้วเริ่มต้นใหม่"]
+  ];
+  THAI.forEach(([selector, th]) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.querySelectorAll(":scope > .th").forEach((old) => old.remove());
+    const span = document.createElement("span");
+    span.className = "th";
+    span.lang = "th";
+    span.textContent = th;
+    el.append(span);
+  });
+
+  /* readability and spacing for the Thai lines */
+  const style = document.createElement("style");
+  style.textContent = `
+    :root { --cab: min(84vw, 420px, calc((91vh - 470px) * .66)); }
+    @media (min-width: 900px) { :root { --cab: min(420px, calc((100vh - 465px) * .66)); } }
+    .label { line-height: 1.2; text-align: center; }
+    .label .th { font-size: .85em; margin: 0; line-height: 1.5; color: #5a3b24; }
+    .curio.chosen .label .th { color: #eee3c8; }
+    .curio.chosen .label::after { content: none; }
+    .curio.chosen .label .th::after { content: " ✦"; color: #ffe6a6; }
+    .paper .th, .notice .th { color: #5a3b24; }
+    .paper .brass .th { color: #eee3c8; }
+    .finale h2 span.th { font-size: .45em; margin-top: 0; letter-spacing: normal; animation: none; }
+    .sound .th { display: inline; margin-left: 6px; }
+  `;
+  document.head.append(style);
+
   /* ---------- finale decorations ---------- */
   const rand = (a, b) => a + Math.random() * (b - a);
   function make(parent, className, styles) {
