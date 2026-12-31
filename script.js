@@ -3,12 +3,18 @@
 
   /* Edit the wishes here. */
   const CURIOS = {
-    flowers:  { no: "I",   name: "Pressed blooms, still hopeful",      wish: "May you bloom in places you once thought were impossible.", notes: [523, 659, 784] },
-    moth:     { no: "II",  name: "A moth who is unafraid of the dark", wish: "May the unknown be kind to you.",                          notes: [440, 554, 740] },
-    bottle:   { no: "III", name: "One small letter, kept in glass",    wish: "May you find beauty in the little things.",                notes: [587, 740, 880] },
-    mushroom: { no: "IV",  name: "Moss caps, in no hurry at all",      wish: "May you grow at your own pace.",                           notes: [392, 494, 659] },
-    ammonite: { no: "V",   name: "A spiral that keeps beginning",      wish: "May you have the courage to begin again.",                 notes: [494, 622, 831] },
-    star:     { no: "VI",  name: "A very small universe",              wish: "May your little universe become a beautiful place to live.", notes: [659, 831, 988] }
+    flowers:  { no: "I",   name: "Pressed blooms, still hopeful",      wish: "May you bloom in places you once thought were impossible.",
+                thName: "ดอกไม้ทับแห้งที่ยังเปี่ยมด้วยความหวัง", thWish: "ขอให้คุณผลิบานในที่ที่ครั้งหนึ่งเคยคิดว่าเป็นไปไม่ได้", notes: [523, 659, 784] },
+    moth:     { no: "II",  name: "A moth who is unafraid of the dark", wish: "May the unknown be kind to you.",
+                thName: "ผีเสื้อราตรีผู้ไม่หวาดกลัวความมืด", thWish: "ขอให้สิ่งที่ยังไม่รู้ อ่อนโยนต่อคุณ", notes: [440, 554, 740] },
+    bottle:   { no: "III", name: "One small letter, kept in glass",    wish: "May you find beauty in the little things.",
+                thName: "จดหมายฉบับน้อยที่เก็บรักษาไว้ในขวดแก้ว", thWish: "ขอให้คุณพบความงดงามในสิ่งเล็ก ๆ รอบตัว", notes: [587, 740, 880] },
+    mushroom: { no: "IV",  name: "Moss caps, in no hurry at all",      wish: "May you grow at your own pace.",
+                thName: "หมวกเห็ดกลางมอส ผู้ไม่เคยเร่งรีบ", thWish: "ขอให้คุณเติบโตตามจังหวะของตัวเอง", notes: [392, 494, 659] },
+    ammonite: { no: "V",   name: "A spiral that keeps beginning",      wish: "May you have the courage to begin again.",
+                thName: "เกลียววนที่เริ่มต้นใหม่เสมอ", thWish: "ขอให้คุณมีความกล้าที่จะเริ่มต้นใหม่อีกครั้ง", notes: [494, 622, 831] },
+    star:     { no: "VI",  name: "A very small universe",              wish: "May your little universe become a beautiful place to live.",
+                thName: "จักรวาลดวงจิ๋ว", thWish: "ขอให้จักรวาลเล็ก ๆ ของคุณ กลายเป็นที่ที่น่าอยู่และงดงาม", notes: [659, 831, 988] }
   };
   const MAX = 3;
 
@@ -18,6 +24,15 @@
   const selectedObjects = [];
   let sealed = false; /* true once the lantern is lit */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* English on top, smaller Thai underneath */
+  function bilingual(el, en, th) {
+    const span = document.createElement("span");
+    span.className = "th";
+    span.lang = "th";
+    span.textContent = th;
+    el.replaceChildren(en, span);
+  }
 
   /* ---------- sound: synthesised, only ever after a click ---------- */
   let audio = null, muted = false;
@@ -43,7 +58,7 @@
   $("sound").addEventListener("click", () => {
     muted = !muted;
     $("sound").setAttribute("aria-pressed", String(!muted));
-    $("sound-label").textContent = muted ? "Sound off" : "Sound on";
+    bilingual($("sound-label"), muted ? "Sound off" : "Sound on", muted ? "ปิดเสียง" : "เปิดเสียง");
     if (!muted) chime([784]);
   });
 
@@ -84,9 +99,9 @@
   const curios = interior.querySelectorAll(".curio");
   curios.forEach((button) => button.setAttribute("aria-pressed", "false"));
 
-  function notify(message) {
+  function notify(en, th) {
     clearTimeout(noticeTimer);
-    $("notice").textContent = message;
+    bilingual($("notice"), en, th);
     $("notice").classList.add("visible");
     noticeTimer = setTimeout(hideNotice, 3200);
   }
@@ -100,14 +115,15 @@
     button.setAttribute("aria-pressed", String(chosen));
   }
   function updateProgress() {
-    $("count").textContent = `${selectedObjects.length} of ${MAX} wishes chosen`;
-    $("finish").disabled = !(selectedObjects.length >= 1);
+    const n = selectedObjects.length;
+    bilingual($("count"), `${n} of ${MAX} wishes chosen`, `เลือกคำอวยพรแล้ว ${n} จาก ${MAX} ข้อ`);
+    $("finish").disabled = !(n >= 1);
   }
   function openCard(button) {
     const id = button.dataset.id, item = CURIOS[id];
-    $("card-no").textContent = "Specimen No. " + item.no;
-    $("card-name").textContent = item.name;
-    $("card-wish").textContent = item.wish;
+    bilingual($("card-no"), "Specimen No. " + item.no, "ของสะสมชิ้นที่ " + item.no);
+    bilingual($("card-name"), item.name, item.thName);
+    bilingual($("card-wish"), item.wish, item.thWish);
     /* reuse the drawing; strip ids so none are duplicated */
     const art = button.querySelector("svg").cloneNode(true);
     if (id !== "moth") art.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
@@ -123,7 +139,7 @@
       hideNotice();
       if (sealed) {
         if (at > -1) openCard(button);
-        else notify("Your lantern is already lit. Your wishes are kept.");
+        else notify("Your lantern is already lit. Your wishes are kept.", "โคมของคุณจุดสว่างแล้ว คำอวยพรของคุณได้รับการเก็บรักษาไว้");
         return;
       }
       if (at > -1) {
@@ -131,7 +147,7 @@
         setChosen(button, false);
         chime([330]);
       } else if (selectedObjects.length >= MAX) {
-        notify("Your little cabinet can hold only three wishes.");
+        notify("Your little cabinet can hold only three wishes.", "ตู้ใบน้อยของคุณเก็บคำอวยพรได้เพียงสามข้อ");
         return;
       } else {
         selectedObjects.push(id);
@@ -145,7 +161,7 @@
   function renderWishes() {
     $("chosen-wishes").replaceChildren(...selectedObjects.map((id) => {
       const li = document.createElement("li");
-      li.textContent = CURIOS[id].wish;
+      bilingual(li, CURIOS[id].wish, CURIOS[id].thWish);
       return li;
     }));
   }
@@ -212,11 +228,16 @@
   const NEW_YEAR = new Date(2027, 0, 1).getTime();
   function updateCountdown() {
     const left = NEW_YEAR - Date.now();
+    if (left <= 0) {
+      bilingual($("countdown"), "✦ 2027 is here. Welcome in. ✦", "✦ ปี 2027 มาถึงแล้ว ยินดีต้อนรับนะ ✦");
+      return;
+    }
     const mins = Math.ceil(left / 60000);
     const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
     const unit = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
     const parts = [d && unit(d, "day"), h && unit(h, "hour"), unit(m, "minute")].filter(Boolean);
-    $("countdown").textContent = left > 0 ? `The new year arrives for you in ${parts.join(", ")}.` : "✦ 2027 is here. Welcome in. ✦";
+    const thParts = [d && `${d} วัน`, h && `${h} ชั่วโมง`, `${m} นาที`].filter(Boolean);
+    bilingual($("countdown"), `The new year arrives for you in ${parts.join(", ")}.`, `ปีใหม่จะมาถึงคุณในอีก ${thParts.join(" ")}`);
   }
   function tick() {
     const now = new Date();
