@@ -239,3 +239,16 @@ dialog[open] { animation: rise .5s both; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .noscript { position: fixed; bottom: 0; width: 100%; padding: 12px; background: var(--burgundy); text-align: center; z-index: 20; }
+
+.th {
+  display: block;
+  margin-top: 0.4em;
+  font-family: "Noto Serif Thai", "Thonburi", "Leelawadee UI", serif;
+  font-size: 0.7em;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #d8c59a;
+}
