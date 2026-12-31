@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Midnight Cabinet · A Little New Year Gift</title>
+  <meta name="description" content="A tiny magical room between the old year and the new. There's a little something waiting for you.">
+  <meta property="og:title" content="The Midnight Cabinet">
+  <meta property="og:description" content="A Little New Year Gift. There's something waiting for you.">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2314261e'/%3E%3Cpath d='M20 6a11 11 0 1 0 6 17A9 9 0 0 1 20 6z' fill='%23d9b96e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="closed">
+
+  <div class="wall" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <button id="sound" class="sound" type="button" aria-pressed="true">
+    <span aria-hidden="true">♪</span> <span id="sound-label">Sound on</span>
+  </button>
+
+  <main id="room" class="room">
+
+    <div class="window" aria-hidden="true">
+      <svg viewBox="0 0 120 170">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#070b14"/><stop offset="1" stop-color="#1d3040"/>
+          </linearGradient>
+          <mask id="crescent">
+            <circle cx="70" cy="55" r="22" fill="#fff"/><circle cx="81" cy="48" r="20" fill="#000"/>
+          </mask>
+        </defs>
+        <path d="M8 166V62C8 30 34 14 60 4c26 10 52 26 52 58v104z" fill="url(#sky)"/>
+        <circle class="moon-halo" cx="66" cy="57" r="32" fill="#e8d49a" opacity=".12"/>
+        <rect x="40" y="25" width="60" height="60" fill="#f1e3b8" mask="url(#crescent)"/>
+        <g fill="#f4ead0">
+          <circle class="tw" cx="28" cy="50" r="1.3"/><circle class="tw d1" cx="40" cy="92" r=".9"/>
+          <circle class="tw d2" cx="93" cy="100" r="1.2"/><circle class="tw d3" cx="55" cy="28" r=".8"/>
+          <circle class="tw d1" cx="22" cy="112" r=".8"/><circle class="tw d2" cx="76" cy="125" r=".9"/>
+        </g>
+        <path d="M8 150q20-16 34-4t30-6 40 2v24H8z" fill="#07100c"/>
+        <path d="M112 90q-22 6-27 26m12-19q-10-3-13-11M8 120q18 2 24 22" stroke="#07100c" stroke-width="2.5" fill="none"/>
+        <path d="M8 166V62C8 30 34 14 60 4c26 10 52 26 52 58v104zM60 4v162M8 78h104M8 122h104" fill="none" stroke="#4a3524" stroke-width="5"/>
+        <path d="M2 167h116" stroke="#6b4d33" stroke-width="6"/>
+      </svg>
+    </div>
+
+    <header class="words">
+      <p class="eyebrow">The Midnight Cabinet</p>
+      <h1 class="sr-only">The Midnight Cabinet: A Little New Year Gift</h1>
+      <p class="subtitle">A Little New Year Gift</p>
+      <div class="intro">
+        <p>Somewhere between yesterday and tomorrow...</p>
+        <p>There's a little something waiting for you.</p>
+      </div>
+      <div class="guide">
+        <p>Touch each curiosity. Every one kept a wish for you.</p>
+      </div>
+    </header>
+
+    <div class="cabinet" id="cabinet">
+      <div class="crown" aria-hidden="true">
+        <svg viewBox="0 0 300 70">
+          <path d="M6 68V54h40c30 0 44-12 62-30q18-20 42-20t42 20c18 18 32 30 62 30h40v14z" fill="#3b2618" stroke="#b8934f" stroke-width="2"/>
+          <circle cx="150" cy="38" r="22" fill="#eadfc4" stroke="#b8934f" stroke-width="3"/>
+          <g stroke="#3b2618" stroke-width="1.5"><path d="M150 19v4M150 53v4M131 38h4M165 38h4"/></g>
+          <line id="hour-hand" x1="150" y1="38" x2="150" y2="27" stroke="#1a100a" stroke-width="3" stroke-linecap="round"/>
+          <line id="minute-hand" x1="150" y1="38" x2="150" y2="21" stroke="#5a1f2a" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="150" cy="38" r="2.5" fill="#b8934f"/>
+          <g fill="none" stroke="#b8934f" stroke-width="1.3">
+            <path d="M118 56c-20 8-40-2-46 2m46-2q-6-14-18-9 6 10 18 9M182 56c20 8 40-2 46 2m-46-2q6-14 18-9-6 10-18 9"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="case">
+        <div class="interior" id="interior" inert>
+
+          <button class="curio" type="button" data-id="flowers" aria-label="Dried flowers">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g class="sway" fill="none" stroke="#8c7650" stroke-width="1.6">
+                <path d="M50 82Q45 50 28 28M50 82Q52 45 52 16M50 82Q58 52 74 32M50 82Q40 62 22 54"/>
+                <path d="M45 58q-12 0-14-10 12 0 14 10M55 50q12-2 13-13-12 2-13 13" fill="#687552" stroke="none"/>
+                <g fill="#9b4a57" stroke="#d29a8c" stroke-width="1">
+                  <circle cx="28" cy="28" r="8"/><circle cx="74" cy="32" r="7"/>
+                </g>
+                <g fill="#eadfc4" stroke="none">
+                  <circle cx="52" cy="14" r="5"/><circle cx="45" cy="20" r="4"/><circle cx="59" cy="21" r="4"/>
+                  <circle cx="22" cy="54" r="4"/><circle cx="17" cy="48" r="3"/>
+                </g>
+                <g fill="#c7a25a" stroke="none"><circle cx="28" cy="28" r="2.5"/><circle cx="74" cy="32" r="2"/><circle cx="52" cy="17" r="2"/></g>
+              </g>
+              <path d="M38 72h24l-4 22H42z" fill="#5e4632" stroke="#b8934f"/>
+              <path d="M43 75q7 8 15 0m-8 4v9" stroke="#7b2c3b" stroke-width="2.5" fill="none"/>
+            </svg>
+            <span class="label">Dried blooms</span>
+          </button>
+
+          <button class="curio" type="button" data-id="moth" aria-label="A moth">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g class="flutter">
+                <g id="moth-wing">
+                  <path d="M48 44C34 18 10 14 5 26c-2 14 14 27 43 25z" fill="#cbb58a" stroke="#6d5438"/>
+                  <path d="M48 52C24 52 13 66 21 78c11 9 24-4 27-22z" fill="#a7855d" stroke="#6d5438"/>
+                  <path d="M46 47Q28 34 12 27M46 48Q30 45 17 40M46 55Q32 62 26 73" stroke="#6d5438" fill="none" stroke-width=".8"/>
+                  <circle cx="23" cy="34" r="5" fill="#7b2c3b"/><circle cx="23" cy="34" r="2" fill="#f1e3b8"/>
+                  <circle cx="30" cy="66" r="3" fill="#3b2618"/>
+                </g>
+                <use href="#moth-wing" transform="matrix(-1 0 0 1 100 0)"/>
+                <ellipse cx="50" cy="55" rx="4.5" ry="18" fill="#4a3524"/>
+                <circle cx="50" cy="36" r="4.5" fill="#6d5438"/>
+                <path d="M48 33Q42 18 32 15M52 33q6-15 16-18" stroke="#d9b96e" fill="none" stroke-width="1.4"/>
+              </g>
+            </svg>
+            <span class="label">Night moth</span>
+          </button>
+
+          <button class="curio" type="button" data-id="bottle" aria-label="A tiny glass bottle">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <ellipse cx="50" cy="66" rx="30" ry="28" fill="#e8c873" opacity=".13" class="pulse"/>
+              <path d="M42 18h16v16c12 6 18 16 18 32v18q0 10-10 10H34q-10 0-10-10V66c0-16 6-26 18-32z" fill="#9fc3b0" fill-opacity=".2" stroke="#cfe3d6" stroke-width="1.8"/>
+              <rect x="40" y="8" width="20" height="12" rx="3" fill="#a07a52"/>
+              <path d="M40 26h20" stroke="#7b2c3b" stroke-width="3"/>
+              <g transform="rotate(-14 50 68)"><rect x="37" y="56" width="26" height="24" rx="2" fill="#eadfc4"/><path d="M42 63h16M42 68h16M42 73h10" stroke="#8c7650"/></g>
+              <path d="M31 62v22" stroke="#fff" stroke-width="2.5" opacity=".45" stroke-linecap="round"/>
+              <g fill="#f4df9c"><circle class="tw" cx="36" cy="50" r="1.8"/><circle class="tw d2" cx="65" cy="55" r="1.5"/><circle class="tw d1" cx="58" cy="86" r="1.5"/></g>
+            </svg>
+            <span class="label">Bottled note</span>
+          </button>
+
+          <button class="curio" type="button" data-id="mushroom" aria-label="Mushrooms">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M42 90q4-22 1-40h13q-3 20 2 40zM24 91q3-12 1-24h8q-1 14 2 24zM68 91q0-10 4-18h7q-4 9-2 18z" fill="#e6d9bb"/>
+              <path d="M18 52C22 26 37 16 50 16s28 10 32 36q-32 9-64 0z" fill="#86323f" stroke="#4d1a24"/>
+              <path d="M12 69c3-13 10-19 17-19s14 6 17 19q-17 5-34 0z" fill="#9a7452" stroke="#4d3522"/>
+              <path d="M60 75c2-10 8-15 15-15s13 6 14 16q-15 4-29-1z" fill="#b8934f" stroke="#6b4d22"/>
+              <g fill="#f3e9cf"><circle cx="36" cy="37" r="4"/><circle cx="55" cy="27" r="3.5"/><circle cx="66" cy="43" r="4.5"/><circle cx="50" cy="45" r="2"/></g>
+              <path d="M8 93q12-9 24-2t22-1 20 0 18 2v6H8z" fill="#4f6a45"/>
+            </svg>
+            <span class="label">Moss caps</span>
+          </button>
+
+          <button class="curio" type="button" data-id="ammonite" aria-label="A spiral fossil">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 14C75 13 90 31 88 52S69 87 48 85 14 68 16 47 31 15 50 14z" fill="#bca57c" stroke="#5e4632" stroke-width="2"/>
+              <path d="M88 52C86 72 68 78 52 74S28 57 32 43s19-19 30-14 14 18 8 26-19 9-23 2-1-15 6-15 10 6 7 10-8 3-7-1" fill="none" stroke="#5e4632" stroke-width="2"/>
+              <path d="M50 14l4 15M75 22l-9 10M88 44l-16 2M84 66l-13-9M66 82l-5-12M44 85l5-12M25 72l13-9M16 50l16 1M22 29l15 10M37 17l8 15" stroke="#7a6140" stroke-width="1.3" fill="none"/>
+              <path d="M24 92h52" stroke="#b8934f" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span class="label">Old spiral</span>
+          </button>
+
+          <button class="curio" type="button" data-id="star" aria-label="A star in a bell jar">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <ellipse cx="50" cy="48" rx="26" ry="28" fill="#e8c873" opacity=".16" class="pulse"/>
+              <path d="M22 86V44C22 22 35 12 50 12s28 10 28 32v42" fill="#9fc3b0" fill-opacity=".1" stroke="#cfe3d6" stroke-width="1.6"/>
+              <circle cx="50" cy="9" r="4" fill="#cfe3d6" opacity=".6"/>
+              <g class="bob">
+                <path d="M50 26l5 16 16 6-16 6-5 16-5-16-16-6 16-6z" fill="#f2d488" stroke="#b8934f"/>
+                <ellipse cx="50" cy="48" rx="23" ry="7" fill="none" stroke="#d9b96e" transform="rotate(-18 50 48)"/>
+                <circle cx="71" cy="41" r="2.8" fill="#c97a72"/>
+              </g>
+              <path d="M16 86h68v8H16z" fill="#5e4632" stroke="#b8934f"/>
+              <path d="M29 40v32" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+            </svg>
+            <span class="label">Little universe</span>
+          </button>
+        </div>
+
+        <div class="door left" aria-hidden="true"></div>
+        <div class="door right" aria-hidden="true"></div>
+      </div>
+
+      <div class="base" aria-hidden="true">
+        <div class="drawer"><i></i></div><div class="drawer"><i></i></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="open" class="brass" type="button">Open the cabinet</button>
+      <div class="progress">
+        <p id="count" aria-live="polite">0 of 6 wishes found</p>
+        <button id="finish" class="brass" type="button" hidden>Light the midnight lantern</button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="card" aria-labelledby="card-wish">
+    <div class="paper">
+      <p class="specimen" id="card-no"></p>
+      <div class="art" id="card-art" aria-hidden="true"></div>
+      <p class="name" id="card-name"></p>
+      <p class="wish" id="card-wish"></p>
+      <button type="button" class="brass dark" id="card-close">Keep this wish</button>
+    </div>
+  </dialog>
+
+  <section id="finale" class="finale" aria-labelledby="hny" hidden>
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="moths" id="moths" aria-hidden="true"></div>
+    <div class="garden" id="garden" aria-hidden="true"></div>
+    <div class="message">
+      <svg class="crest" viewBox="0 0 120 60" aria-hidden="true">
+        <path d="M68 8a22 22 0 1 0 14 34 18 18 0 0 1-14-34z" fill="#e6cd8a"/>
+        <path d="M8 34h28M84 34h28" stroke="#b8934f"/><circle cx="40" cy="34" r="2" fill="#b8934f"/><circle cx="80" cy="34" r="2" fill="#b8934f"/>
+      </svg>
+      <h2 id="hny" tabindex="-1">Happy New Year <span>2027</span></h2>
+      <p class="blessing">May this year bring you unexpected wonders, gentle beginnings, and beautiful little discoveries.</p>
+      <p class="sign">With love, Yabibi.</p>
+      <p class="countdown" id="countdown"></p>
+      <div class="row">
+        <button type="button" class="brass" id="back">Visit the cabinet again</button>
+        <button type="button" class="quiet" id="restart">Close the doors and begin anew</button>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">Please turn on JavaScript to open the cabinet. Happy New Year 2027. With love, Yabibi.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
